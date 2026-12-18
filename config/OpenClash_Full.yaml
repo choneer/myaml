@@ -16,15 +16,9 @@ dns:
   fake-ip-range: 198.18.0.1/16
   default-nameserver:
   - 114.114.114.114
-  - 119.29.29.29
   - 223.5.5.5
   nameserver:
-  - dhcp://"eth1"
-  - 192.168.10.1
-  - 114.114.114.114
-  - 119.29.29.29
-  - 119.28.28.28
-  - 223.5.5.5
+  - system://
   - https://doh.pub/dns-query
   - https://dns.alidns.com/dns-query
   proxy-server-nameserver:
@@ -189,6 +183,11 @@ proxy-groups:
   include-all: true
   proxies:
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -211,6 +210,9 @@ proxy-groups:
   include-all: true
   proxies:
   - ♻️ 自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -233,6 +235,9 @@ proxy-groups:
   include-all: true
   proxies:
   - ♻️ 自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -257,16 +262,71 @@ proxy-groups:
   tolerance: 50
   include-all: true
   proxies: []
-  exclude-filter: (?i)(美国落地|美国家宽|US落地|US家宽|小鸡)
-- name: 链式前置
+  exclude-filter: (?i)(美国落地|美国家宽|US落地|US家宽|小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO)
+- name: 69yun自动选择
+  type: url-test
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+  filter: 'IPLC|69云|国际入口|\[直连'
+  exclude-filter: US-RN|DE-ZGO
+  proxies: []
+- name: pass自动选择
+  type: url-test
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+  filter: 'HKG-|FRA-|LAX-'
+  exclude-filter: US-RN|DE-ZGO
+  proxies: []
+- name: 链式落地
   type: select
   include-all: true
-  exclude-filter: 小鸡
+  filter: (🇺🇸 US-RN|🇩🇪 DE-ZGO)
+  proxies: []
+- name: 链式前置-RN
+  type: select
+  include-all: true
+  filter: (JP-Tencent|Lightlayer-HK)
+  proxies: [DIRECT, 69yun自动选择, pass自动选择]
+- name: 链式前置-DE
+  type: select
+  include-all: true
+  filter: (JP-Tencent|Lightlayer-HK)
+  proxies: [DIRECT, 69yun自动选择, pass自动选择]
+- name: 自建节点1
+  type: select
+  include-all: true
+  filter: (🇺🇸 US-RN|🇩🇪 DE-ZGO|🇺🇸 US-VMISS|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
+  proxies: []
+- name: 自建节点2
+  type: select
+  include-all: true
+  filter: (🇺🇸 US-RN|🇩🇪 DE-ZGO|🇺🇸 US-VMISS|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
+  proxies: []
+- name: 自建节点3
+  type: select
+  include-all: true
+  filter: (🇺🇸 US-RN|🇩🇪 DE-ZGO|🇺🇸 US-VMISS|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
+  proxies: []
+- name: 自有域名
+  type: select
   proxies:
-  - DIRECT
+  - 手动选择
+  - 手动选择2
+  - 手动选择3
+  - 全球直连
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
+  - 链式落地
   - 日本节点
   - 新加坡节点
   - 台湾节点
@@ -281,12 +341,7 @@ proxy-groups:
   - 其他地区
   - 家宽节点
   - 低倍率节点
-- name: 链式落地
-  type: select
-  include-all: true
-  filter: 小鸡
-  proxies: []
-- name: 自有域名
+- name: Cloudflare
   type: select
   proxies:
   - 手动选择
@@ -294,6 +349,11 @@ proxy-groups:
   - 手动选择3
   - 全球直连
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -318,6 +378,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -342,6 +407,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -366,6 +436,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -390,6 +465,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -415,6 +495,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -439,6 +524,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -463,6 +553,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -487,6 +582,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -511,6 +611,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -535,6 +640,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -559,6 +669,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -583,6 +698,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -607,6 +727,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -631,6 +756,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 新加坡节点
   - 香港节点
   - 美国节点
@@ -656,6 +786,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 全球直连
   - 香港节点
   - 美国节点
@@ -681,6 +816,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 全球直连
   - 香港节点
   - 美国节点
@@ -714,6 +854,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -738,6 +883,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -762,6 +912,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -786,6 +941,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -811,6 +971,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -828,6 +993,36 @@ proxy-groups:
   - 其他地区
   - 家宽节点
   - 低倍率节点
+- name: 微软Rewards
+  type: select
+  proxies:
+  - 美国节点
+  - 手动选择
+  - 手动选择2
+  - 手动选择3
+  - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
+  - 香港节点
+  - 链式落地
+  - 日本节点
+  - 新加坡节点
+  - 台湾节点
+  - 韩国节点
+  - 加拿大节点
+  - 英国节点
+  - 法国节点
+  - 德国节点
+  - 荷兰节点
+  - 土耳其节点
+  - 俄罗斯节点
+  - 其他地区
+  - 家宽节点
+  - 低倍率节点
+  - 全球直连
 - name: Ⓜ️ 微软服务
   type: select
   proxies:
@@ -836,6 +1031,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -861,6 +1061,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -886,6 +1091,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -911,6 +1121,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -936,6 +1151,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -977,6 +1197,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 全球直连
 - name: 测速工具
   type: select
@@ -986,6 +1211,11 @@ proxy-groups:
   - 手动选择2
   - 手动选择3
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -1011,6 +1241,11 @@ proxy-groups:
   - 手动选择3
   - 全球直连
   - ♻️ 自动选择
+  - 69yun自动选择
+  - pass自动选择
+  - 自建节点1
+  - 自建节点2
+  - 自建节点3
   - 香港节点
   - 美国节点
   - 链式落地
@@ -1041,7 +1276,7 @@ proxy-groups:
   include-all: true
   filter: (港|\bHK(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|hk|Hong Kong|HongKong|hongkong|HONG KONG|HONGKONG|深港|HKG|九龙|Kowloon|新界|沙田|荃湾|葵涌)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 美国节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1050,7 +1285,7 @@ proxy-groups:
   include-all: true
   filter: (美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|纽纽|亚特兰大|迈阿密|华盛顿|\bUS(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|United States|UnitedStates|UNITED STATES|USA|America|AMERICA|JFK|EWR|IAD|ATL|ORD|MIA|NYC|LAX|SFO|SEA|DFW|SJC)
   proxies: []
-  exclude-filter: (?i)(美国落地|美国家宽|US落地|US家宽|小鸡)
+  exclude-filter: (?i)(美国落地|美国家宽|US落地|US家宽|小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO)
 - name: 日本节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1059,7 +1294,7 @@ proxy-groups:
   include-all: true
   filter: (日本|川日|东京|大阪|泉日|埼玉|沪日|深日|(?<!尼|-)日|\bJP(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Japan|JAPAN|JPN|NRT|HND|KIX|TYO|OSA|关西|Kansai|KANSAI)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 新加坡节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1068,7 +1303,7 @@ proxy-groups:
   include-all: true
   filter: (新加坡|坡|狮城|\bSG(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Singapore|SINGAPORE|SIN)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 台湾节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1077,7 +1312,7 @@ proxy-groups:
   include-all: true
   filter: (台|新北|彰化|\bTW(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Taiwan|TAIWAN|TWN|TPE|ROC)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 韩国节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1086,7 +1321,7 @@ proxy-groups:
   include-all: true
   filter: (\bKR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Korea|KOREA|KOR|首尔|韩|韓|春川|Chuncheon|ICN)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 加拿大节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1095,7 +1330,7 @@ proxy-groups:
   include-all: true
   filter: (加拿大|\bCA(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Canada|CANADA|CAN|渥太华|温哥华|卡尔加里|蒙特利尔|Montreal|YVR|YYZ|YUL)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 英国节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1104,7 +1339,7 @@ proxy-groups:
   include-all: true
   filter: (英国|Britain|United Kingdom|UNITED KINGDOM|England|伦敦|曼彻斯特|Manchester|\bUK(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|GBR|LHR|MAN)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 法国节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1113,7 +1348,7 @@ proxy-groups:
   include-all: true
   filter: (法国|\bFR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|France|FRANCE|FRA|巴黎|马赛|Marseille|CDG|MRS)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 德国节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1122,7 +1357,7 @@ proxy-groups:
   include-all: true
   filter: (德国|Germany|GERMANY|\bDE(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|DEU|柏林|法兰克福|慕尼黑|Munich|MUC)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 荷兰节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1131,7 +1366,7 @@ proxy-groups:
   include-all: true
   filter: (荷兰|Netherlands|NETHERLANDS|\bNL(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|NLD|阿姆斯特丹|AMS)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 土耳其节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1140,7 +1375,7 @@ proxy-groups:
   include-all: true
   filter: (土耳其|Turkey|TURKEY|Türkiye|\bTR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|TUR|IST|ANK)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 俄罗斯节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1149,7 +1384,7 @@ proxy-groups:
   include-all: true
   filter: ((?<!白)俄罗斯|(?<!白)俄|莫斯科|圣彼得堡|新西伯利亚|海参崴|符拉迪沃斯托克|哈巴罗夫斯克|伯力|\bRU(?:[-_ ]?\d+)?\b|Russia)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 其他地区
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1158,7 +1393,7 @@ proxy-groups:
   include-all: true
   filter: (^(?!.*(港|\bHK(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|hk|Hong Kong|HongKong|hongkong|HONG KONG|HONGKONG|深港|HKG|九龙|Kowloon|新界|沙田|荃湾|葵涌|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|纽纽|亚特兰大|迈阿密|华盛顿|\bUS(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|United States|UnitedStates|UNITED STATES|USA|America|AMERICA|JFK|EWR|IAD|ATL|ORD|MIA|NYC|LAX|SFO|SEA|DFW|SJC|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|(?<!尼|-)日|\bJP(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Japan|JAPAN|JPN|NRT|HND|KIX|TYO|OSA|关西|Kansai|KANSAI|新加坡|坡|狮城|\bSG(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Singapore|SINGAPORE|SIN|台|新北|彰化|\bTW(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Taiwan|TAIWAN|TWN|TPE|ROC|\bKR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Korea|KOREA|KOR|首尔|韩|韓|春川|Chuncheon|ICN|加拿大|\bCA(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Canada|CANADA|CAN|渥太华|温哥华|卡尔加里|蒙特利尔|Montreal|YVR|YYZ|YUL|英国|Britain|United Kingdom|UNITED KINGDOM|England|伦敦|曼彻斯特|Manchester|\bUK(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|GBR|LHR|MAN|法国|\bFR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|France|FRANCE|FRA|巴黎|马赛|Marseille|CDG|MRS|德国|Germany|GERMANY|\bDE(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|DEU|柏林|法兰克福|慕尼黑|Munich|MUC|荷兰|Netherlands|NETHERLANDS|\bNL(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|NLD|阿姆斯特丹|AMS|土耳其|Turkey|TURKEY|Türkiye|\bTR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|TUR|IST|ANK|(?<!白)俄罗斯|(?<!白)俄|莫斯科|圣彼得堡|新西伯利亚|海参崴|符拉迪沃斯托克|哈巴罗夫斯克|伯力|\bRU(?:[-_ ]?\d+)?\b|Russia|家宽|家庭宽带|住宅|Residential|低倍率|低倍|(?<![\d\.])0?\.\d+(?![0-9])(?:x|倍)?|倍率[:： ]?0?\.\d+)).*)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 家宽节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1167,7 +1402,7 @@ proxy-groups:
   include-all: true
   filter: (家宽|家庭宽带|住宅|Residential)
   proxies: []
-  exclude-filter: (?i)(美国落地|美国家宽|US落地|US家宽|小鸡)
+  exclude-filter: (?i)(美国落地|美国家宽|US落地|US家宽|小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO)
 - name: 低倍率节点
   type: url-test
   url: https://cp.cloudflare.com/generate_204
@@ -1176,7 +1411,7 @@ proxy-groups:
   include-all: true
   filter: (低倍率|低倍|(?<![\d\.])0?\.\d+(?![0-9])(?:x|倍)?|倍率[:： ]?0?\.\d+)
   proxies: []
-  exclude-filter: 小鸡
+  exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 全球直连
   type: select
   proxies:
@@ -1185,6 +1420,15 @@ rules:
 - GEOSITE,private,全球直连
 - GEOIP,private,全球直连,no-resolve
 - DOMAIN-SUFFIX,choner.eu.org,自有域名
+- DOMAIN,pass.choner.cn,自有域名
+- DOMAIN-SUFFIX,emrank.tech,自有域名
+- GEOSITE,cloudflare,Cloudflare
+- DOMAIN-SUFFIX,rewards.bing.com,微软Rewards
+- DOMAIN-SUFFIX,rewards.microsoft.com,微软Rewards
+- DOMAIN-SUFFIX,rewardsplatform.microsoft.com,微软Rewards
+- DOMAIN,bing.com,微软Rewards
+- DOMAIN-SUFFIX,www.bing.com,微软Rewards
+- DOMAIN-SUFFIX,c.bing.com,微软Rewards
 - RULE-SET,Custom_Direct_Domain,全球直连
 - RULE-SET,Custom_Direct_Classical_IP,全球直连
 - RULE-SET,Custom_Proxy_Domain,手动选择

@@ -2,6 +2,18 @@
 
 本文件记录 `choneer/myaml` 相对上游模板的个人化调整。
 
+## 2026-12-18
+
+### 同步线上订阅模板（SublinkPro `myaml1119` / `myamlite1119`）
+
+- `config/OpenClash_Full.yaml` ← 线上模板 `myaml1119`（25,392 字节 / 1,515 行，模板侧更新时间 2026-12-02 09:18）
+- `config/OpenClash_Lite.yaml` ← 线上模板 `myamlite1119`（14,101 字节 / 752 行，同时间）
+- Full：策略组 **55 → 63**、分流规则 **51 → 60**。新增 `69yun自动选择`、`pass自动选择`、`链式前置-RN`、`链式前置-DE`、`自建节点1/2/3`、`Cloudflare`、`微软Rewards`；原 `链式前置` 拆为 `-RN` / `-DE` 两个。
+- Lite：策略组 **24 → 36**、分流规则 **27 → 40**。新增 `69yun自动选择`、`pass自动选择`、`链式前置-RN/-DE`、`自建节点1/2/3`、`Cloudflare`、`ChatGPT`、`Copilot`、`AI服务`、`微软Rewards`、`⏬ PT站点` 等。
+- 新增分流：`GEOSITE,cloudflare`；`微软Rewards` 系列（`bing.com`、`www.bing.com`、`c.bing.com`、`rewards.bing.com`、`rewards.microsoft.com`、`rewardsplatform.microsoft.com`）；Lite 另加 `GEOSITE,category-ai-!cn`、`GEOSITE,openai`、`GEOSITE,category-pt` 等。
+- DNS 段随模板改为 `system://`（仓库此前为显式 LAN DNS：`192.168.10.1`、`114.114.114.114`、`119.29.29.29`、`119.28.28.28`、`223.5.5.5`）。如需保留旧写法，可从本次提交之前的 git 历史取回该段。
+- ⚠️ **本次只同步了 YAML，INI 未同步**：`OpenClash_Full.ini` / `OpenClash_Lite.ini` 仍对应 2026-09-18 的 YAML 结构，需手工对齐后才能重新视为「YAML / INI 等效」。原因：INI 无法由 YAML 机械生成 —— Lite 的规则提供者在 INI 里用 `clash-classic` + `.yaml`，而 YAML 用 `.mrs`；url-test 的 `filter` / `exclude-filter`、`include-all` 兜底 `.*` 属生成器约定，且 `链式前置` 一类组带硬编码的 `^(?!.*小鸡).*$` 前缀。
+
 ## 2026-09-18
 
 ### 新增自有域名独立策略组
