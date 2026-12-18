@@ -227,6 +227,7 @@ proxy-groups:
   - 链式落地
 - name: ♻️ 自动选择
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -235,6 +236,7 @@ proxy-groups:
   exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 69yun自动选择
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -244,6 +246,7 @@ proxy-groups:
   proxies: []
 - name: pass自动选择
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -605,6 +608,7 @@ proxy-groups:
   - 漏网之鱼
 - name: 香港节点
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -614,6 +618,7 @@ proxy-groups:
   exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 美国节点
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -623,6 +628,7 @@ proxy-groups:
   exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 日本节点
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -632,6 +638,7 @@ proxy-groups:
   exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 新加坡节点
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -641,6 +648,7 @@ proxy-groups:
   exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 台湾节点
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -650,6 +658,7 @@ proxy-groups:
   exclude-filter: 小鸡|JP-Tencent|Lightlayer-HK|US-RN|DE-ZGO
 - name: 韩国节点
   type: url-test
+  lazy: true
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -707,47 +716,47 @@ rule-providers:
     behavior: classical
     interval: 28800
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Port_Direct.yaml
+    url: https://api.asailor.org/Custom_OpenClash_Rules/main/rule/Custom_Port_Direct.yaml
     format: yaml
   Custom_Direct_Domain:
     behavior: domain
     interval: 28800
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Direct_Domain.mrs
+    url: https://api.asailor.org/Custom_OpenClash_Rules/main/rule/Custom_Direct_Domain.mrs
     format: mrs
   Custom_Direct_IP:
     behavior: ipcidr
     interval: 28800
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Direct_IP.mrs
+    url: https://api.asailor.org/Custom_OpenClash_Rules/main/rule/Custom_Direct_IP.mrs
     format: mrs
   Custom_Direct_Port:
     behavior: classical
     interval: 28800
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Direct_Classical_Port.yaml
+    url: https://api.asailor.org/Custom_OpenClash_Rules/main/rule/Custom_Direct_Classical_Port.yaml
     format: yaml
   Custom_Proxy_Domain:
     behavior: domain
     interval: 28800
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Proxy_Domain.mrs
+    url: https://api.asailor.org/Custom_OpenClash_Rules/main/rule/Custom_Proxy_Domain.mrs
     format: mrs
   Custom_Proxy_IP:
     behavior: ipcidr
     interval: 28800
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Proxy_IP.mrs
+    url: https://api.asailor.org/Custom_OpenClash_Rules/main/rule/Custom_Proxy_IP.mrs
     format: mrs
   Game_Download_CDN_Domain:
     behavior: domain
     interval: 28800
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Game_Download_CDN_Domain.mrs
+    url: https://api.asailor.org/Custom_OpenClash_Rules/main/rule/Game_Download_CDN_Domain.mrs
     format: mrs
   Game_Download_CDN_IP:
     behavior: ipcidr
     interval: 28800
     type: http
-    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Game_Download_CDN_IP.mrs
+    url: https://api.asailor.org/Custom_OpenClash_Rules/main/rule/Game_Download_CDN_IP.mrs
     format: mrs
