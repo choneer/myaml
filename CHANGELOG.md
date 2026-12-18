@@ -12,7 +12,9 @@
 - Lite：策略组 **24 → 36**、分流规则 **27 → 40**。新增 `69yun自动选择`、`pass自动选择`、`链式前置-RN/-DE`、`自建节点1/2/3`、`Cloudflare`、`ChatGPT`、`Copilot`、`AI服务`、`微软Rewards`、`⏬ PT站点` 等。
 - 新增分流：`GEOSITE,cloudflare`；`微软Rewards` 系列（`bing.com`、`www.bing.com`、`c.bing.com`、`rewards.bing.com`、`rewards.microsoft.com`、`rewardsplatform.microsoft.com`）；Lite 另加 `GEOSITE,category-ai-!cn`、`GEOSITE,openai`、`GEOSITE,category-pt` 等。
 - DNS 段随模板改为 `system://`（仓库此前为显式 LAN DNS：`192.168.10.1`、`114.114.114.114`、`119.29.29.29`、`119.28.28.28`、`223.5.5.5`）。如需保留旧写法，可从本次提交之前的 git 历史取回该段。
-- ⚠️ **本次只同步了 YAML，INI 未同步**：`OpenClash_Full.ini` / `OpenClash_Lite.ini` 仍对应 2026-09-18 的 YAML 结构，需手工对齐后才能重新视为「YAML / INI 等效」。原因：INI 无法由 YAML 机械生成 —— Lite 的规则提供者在 INI 里用 `clash-classic` + `.yaml`，而 YAML 用 `.mrs`；url-test 的 `filter` / `exclude-filter`、`include-all` 兜底 `.*` 属生成器约定，且 `链式前置` 一类组带硬编码的 `^(?!.*小鸡).*$` 前缀。
+- **INI 已同步对齐**：`OpenClash_Full.ini` / `OpenClash_Lite.ini` 与上面两份 YAML 一致 —— Full 63 组 / 60 条规则，Lite 36 组 / 40 条规则。
+- 对齐方式：以旧 INI 为骨架，规则按新 YAML 顺序重写、策略组按新 YAML 定义更新，并保留原有约定（Lite 的 IP 类提供者仍用 `clash-classic` + `Classical_IP.yaml`；`链式前置` 系组保留排除 `小鸡` 的前缀；url-test 的 filter/exclude-filter 转 `^(?!.*(?:…)).*` 形式）。
+- 校验：先用「旧 YAML → 旧 INI」重建，自检与旧 INI 逐字节一致后再生成新文件；生成后检查「规则目标组全部存在、无重复组名、组内 `[]` 引用全部可解析」，三项均通过。
 
 ## 2026-09-18
 
