@@ -302,17 +302,17 @@ proxy-groups:
 - name: 自建节点1
   type: select
   include-all: true
-  filter: (🇺🇸 US-RN|🇩🇪 DE-ZGO|🇺🇸 US-DMIT|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
+  filter: (🇩🇪 DE-ZGO|🇺🇸 US-DMIT|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
   proxies: []
 - name: 自建节点2
   type: select
   include-all: true
-  filter: (🇺🇸 US-RN|🇩🇪 DE-ZGO|🇺🇸 US-DMIT|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
+  filter: (🇩🇪 DE-ZGO|🇺🇸 US-DMIT|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
   proxies: []
 - name: 自建节点3
   type: select
   include-all: true
-  filter: (🇺🇸 US-RN|🇩🇪 DE-ZGO|🇺🇸 US-DMIT|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
+  filter: (🇩🇪 DE-ZGO|🇺🇸 US-DMIT|🇺🇸 US-ZGO|🇯🇵 JP-Tencent|🇭🇰 Lightlayer-HK)
   proxies: []
 - name: 自有域名
   type: select

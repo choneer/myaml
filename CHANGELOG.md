@@ -4,7 +4,7 @@
 
 ## 2026-12-18（续2）
 
-- 自建节点1/2/3 过滤器：`🇺🇸 US-VMISS`（已过期删除）换为 `🇺🇸 US-DMIT`（新购 DMIT 洛杉矶），Full/Lite YAML+INI 同步，SublinkPro 模板已更新。
+- 自建节点1/2/3 过滤器：`🇺🇸 US-VMISS`（已过期删除）换为 `🇺🇸 US-DMIT`（新购 DMIT 洛杉矶），并移除 `🇺🇸 US-RN`（RN 只保留在链式落地/链式前置等链式组），Full/Lite YAML+INI 同步，SublinkPro 模板已更新。
 
 ## 2026-12-18（续）
 
