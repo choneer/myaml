@@ -2,6 +2,14 @@
 
 本文件记录 `choneer/myaml` 相对上游模板的个人化调整。
 
+## 2026-12-18（续）
+
+### 模板审查修正
+
+- Lite 规则集源由 `testingcf.jsdelivr.net` 统一为 `api.asailor.org`，与 Full 一致。
+- Full / Lite 全部 url-test 组加 `lazy: true`（INI 格式无法表达 lazy，此为已知差异）。
+- 落地节点标识已变更：`链式落地` 现匹配 `US-RN` / `DE-ZGO`，不再是 `小鸡`；自动选择与地区组的排除名单仍保留 `小鸡` 以防旧节点混入。下文历史条目中的 `小鸡` 为当时约定。
+
 ## 2026-12-18
 
 ### 同步线上订阅模板（SublinkPro `myaml1119` / `myamlite1119`）
