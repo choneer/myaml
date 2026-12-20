@@ -21,9 +21,6 @@ dns:
   - system://
   - https://doh.pub/dns-query
   - https://dns.alidns.com/dns-query
-  nameserver-policy:
-    "+.choner.eu.org":
-    - "https://dns.google/dns-query#自有域名"
   proxy-server-nameserver:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
