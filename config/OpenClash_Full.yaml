@@ -1439,7 +1439,7 @@ rules:
 - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
 - GEOSITE,private,全球直连
 - GEOIP,private,全球直连,no-resolve
-- DOMAIN,obsidian.choner.eu.org,全球直连
+- DOMAIN,sync.choner.eu.org,全球直连
 - DOMAIN-SUFFIX,choner.eu.org,自有域名
 - DOMAIN,pass.choner.cn,自有域名
 - DOMAIN-SUFFIX,emrank.tech,自有域名
