@@ -671,6 +671,7 @@ proxy-groups:
   proxies:
   - DIRECT
 rules:
+- AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
 - GEOSITE,private,全球直连
 - GEOIP,private,全球直连,no-resolve
 - DOMAIN,obsidian.choner.eu.org,全球直连
